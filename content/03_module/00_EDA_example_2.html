@@ -36,7 +36,7 @@
     <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-thebe.css?v=4fa983c6" />
-    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=cf79d4ab" />
   
   <!-- So that users can add custom icons -->
@@ -56,7 +56,7 @@
     <script>let toggleOpenOnPrint = 'true';</script>
     <script src="../../_static/togglebutton.js?v=b8b12719"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
-    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
     <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
     <script async="async" src="../../_static/sphinx-thebe.js?v=c100c467"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
@@ -618,8 +618,8 @@
 </div>
 <div class="cell_output docutils container">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Creating new Ultralytics Settings v0.0.6 file ✅ 
-View Ultralytics Settings with &#39;yolo settings&#39; or at &#39;/root/.config/Ultralytics/settings.json&#39;
-Update Settings with &#39;yolo settings key=value&#39;, i.e. &#39;yolo settings runs_dir=path/to/dir&#39;. For help see https://docs.ultralytics.com/quickstart/#ultralytics-settings.
+View Ultralytics Settings with 'yolo settings' or at '/root/.config/Ultralytics/settings.json'
+Update Settings with 'yolo settings key=value', i.e. 'yolo settings runs_dir=path/to/dir'. For help see https://docs.ultralytics.com/quickstart/#ultralytics-settings.
 </pre></div>
 </div>
 </div>
@@ -628,13 +628,13 @@ Update Settings with &#39;yolo settings key=value&#39;, i.e. &#39;yolo settings 
 <div class="cell_input docutils container">
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Setup Paths</span>
 <span class="c1"># Google Cloud Storage URLs</span>
-<span class="n">dataset_url</span> <span class="o">=</span> <span class="s2">&quot;https://storage.googleapis.com/nmfs_odp_pifsc/PIFSC/ESD/ARP/pifsc-ai-data-repository/fish-detection/workshop/fish_dataset.zip&quot;</span>
-<span class="n">model_url</span> <span class="o">=</span> <span class="s2">&quot;https://storage.googleapis.com/nmfs_odp_pifsc/PIFSC/ESD/ARP/pifsc-ai-data-repository/fish-detection/workshop/00_yolo11n_fish_2016_v1.pt&quot;</span>
+<span class="n">dataset_url</span> <span class="o">=</span> <span class="s2">"https://storage.googleapis.com/nmfs_odp_pifsc/PIFSC/ESD/ARP/pifsc-ai-data-repository/fish-detection/workshop/fish_dataset.zip"</span>
+<span class="n">model_url</span> <span class="o">=</span> <span class="s2">"https://storage.googleapis.com/nmfs_odp_pifsc/PIFSC/ESD/ARP/pifsc-ai-data-repository/fish-detection/workshop/00_yolo11n_fish_2016_v1.pt"</span>
 
 <span class="c1"># Local paths for dataset &amp; model</span>
-<span class="n">dataset_zip_path</span> <span class="o">=</span> <span class="s2">&quot;/content/fish_dataset.zip&quot;</span>
-<span class="n">dataset_extract_path</span> <span class="o">=</span> <span class="s2">&quot;/content/fish_dataset/&quot;</span>
-<span class="n">model_path</span> <span class="o">=</span> <span class="s2">&quot;/content/00_yolo11n_fish_2016_v1.pt&quot;</span>
+<span class="n">dataset_zip_path</span> <span class="o">=</span> <span class="s2">"/content/fish_dataset.zip"</span>
+<span class="n">dataset_extract_path</span> <span class="o">=</span> <span class="s2">"/content/fish_dataset/"</span>
+<span class="n">model_path</span> <span class="o">=</span> <span class="s2">"/content/00_yolo11n_fish_2016_v1.pt"</span>
 </pre></div>
 </div>
 </div>
@@ -646,12 +646,12 @@ Update Settings with &#39;yolo settings key=value&#39;, i.e. &#39;yolo settings 
 <div class="cell_input docutils container">
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">download_file</span><span class="p">(</span><span class="n">url</span><span class="p">,</span> <span class="n">output_path</span><span class="p">):</span>
     <span class="n">response</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">url</span><span class="p">,</span> <span class="n">stream</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-    <span class="n">total_size</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">response</span><span class="o">.</span><span class="n">headers</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;content-length&quot;</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span>
+    <span class="n">total_size</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">response</span><span class="o">.</span><span class="n">headers</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"content-length"</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span>
 
-    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">output_path</span><span class="p">,</span> <span class="s2">&quot;wb&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">file</span><span class="p">,</span> <span class="n">tqdm</span><span class="p">(</span>
-        <span class="n">desc</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;Downloading </span><span class="si">{</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">basename</span><span class="p">(</span><span class="n">output_path</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span>
+    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">output_path</span><span class="p">,</span> <span class="s2">"wb"</span><span class="p">)</span> <span class="k">as</span> <span class="n">file</span><span class="p">,</span> <span class="n">tqdm</span><span class="p">(</span>
+        <span class="n">desc</span><span class="o">=</span><span class="sa">f</span><span class="s2">"Downloading </span><span class="si">{</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">basename</span><span class="p">(</span><span class="n">output_path</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
         <span class="n">total</span><span class="o">=</span><span class="n">total_size</span><span class="p">,</span>
-        <span class="n">unit</span><span class="o">=</span><span class="s2">&quot;B&quot;</span><span class="p">,</span>
+        <span class="n">unit</span><span class="o">=</span><span class="s2">"B"</span><span class="p">,</span>
         <span class="n">unit_scale</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
         <span class="n">unit_divisor</span><span class="o">=</span><span class="mi">1024</span><span class="p">,</span>
     <span class="p">)</span> <span class="k">as</span> <span class="n">bar</span><span class="p">:</span>
@@ -659,25 +659,25 @@ Update Settings with &#39;yolo settings key=value&#39;, i.e. &#39;yolo settings 
             <span class="n">file</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
             <span class="n">bar</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">data</span><span class="p">))</span>
 
-<span class="c1"># Download dataset if it doesn&#39;t exist</span>
+<span class="c1"># Download dataset if it doesn't exist</span>
 <span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">dataset_zip_path</span><span class="p">):</span>
     <span class="n">download_file</span><span class="p">(</span><span class="n">dataset_url</span><span class="p">,</span> <span class="n">dataset_zip_path</span><span class="p">)</span>
 <span class="k">else</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;✔ Dataset already downloaded.&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"✔ Dataset already downloaded."</span><span class="p">)</span>
 
 <span class="c1"># Extract dataset</span>
 <span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">dataset_extract_path</span><span class="p">):</span>
-    <span class="k">with</span> <span class="n">zipfile</span><span class="o">.</span><span class="n">ZipFile</span><span class="p">(</span><span class="n">dataset_zip_path</span><span class="p">,</span> <span class="s2">&quot;r&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">zip_ref</span><span class="p">:</span>
+    <span class="k">with</span> <span class="n">zipfile</span><span class="o">.</span><span class="n">ZipFile</span><span class="p">(</span><span class="n">dataset_zip_path</span><span class="p">,</span> <span class="s2">"r"</span><span class="p">)</span> <span class="k">as</span> <span class="n">zip_ref</span><span class="p">:</span>
         <span class="n">zip_ref</span><span class="o">.</span><span class="n">extractall</span><span class="p">(</span><span class="n">dataset_extract_path</span><span class="p">)</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;✔ Extracted dataset to </span><span class="si">{</span><span class="n">dataset_extract_path</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"✔ Extracted dataset to </span><span class="si">{</span><span class="n">dataset_extract_path</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 <span class="k">else</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;✔ Dataset already extracted.&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"✔ Dataset already extracted."</span><span class="p">)</span>
 
-<span class="c1"># Download YOLO model if it doesn&#39;t exist</span>
+<span class="c1"># Download YOLO model if it doesn't exist</span>
 <span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">model_path</span><span class="p">):</span>
     <span class="n">download_file</span><span class="p">(</span><span class="n">model_url</span><span class="p">,</span> <span class="n">model_path</span><span class="p">)</span>
 <span class="k">else</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;✔ YOLO model already downloaded.&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"✔ YOLO model already downloaded."</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -695,10 +695,10 @@ Update Settings with &#39;yolo settings key=value&#39;, i.e. &#39;yolo settings 
 </div>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">load_yolov8_dataset</span><span class="p">(</span><span class="n">dataset_name</span><span class="o">=</span><span class="s2">&quot;fish-detection&quot;</span><span class="p">,</span> <span class="n">dataset_dir</span><span class="o">=</span><span class="n">dataset_extract_path</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">load_yolov8_dataset</span><span class="p">(</span><span class="n">dataset_name</span><span class="o">=</span><span class="s2">"fish-detection"</span><span class="p">,</span> <span class="n">dataset_dir</span><span class="o">=</span><span class="n">dataset_extract_path</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Loads a YOLOv8 dataset into FiftyOne.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="k">if</span> <span class="n">dataset_name</span> <span class="ow">in</span> <span class="n">fo</span><span class="o">.</span><span class="n">list_datasets</span><span class="p">():</span>
         <span class="n">fo</span><span class="o">.</span><span class="n">delete_dataset</span><span class="p">(</span><span class="n">dataset_name</span><span class="p">)</span>
 
@@ -711,7 +711,7 @@ Update Settings with &#39;yolo settings key=value&#39;, i.e. &#39;yolo settings 
     <span class="k">return</span> <span class="n">dataset</span>
 
 <span class="n">dataset</span> <span class="o">=</span> <span class="n">load_yolov8_dataset</span><span class="p">()</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;✅ FiftyOne dataset &#39;</span><span class="si">{</span><span class="n">dataset</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">&#39; loaded with </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">dataset</span><span class="p">)</span><span class="si">}</span><span class="s2"> samples.&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"✅ FiftyOne dataset '</span><span class="si">{</span><span class="n">dataset</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">' loaded with </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">dataset</span><span class="p">)</span><span class="si">}</span><span class="s2"> samples."</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -722,7 +722,7 @@ Update Settings with &#39;yolo settings key=value&#39;, i.e. &#39;yolo settings 
 <div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>INFO:eta.core.utils: 100% |█████████████████| 196/196 [730.6ms elapsed, 0s remaining, 269.9 samples/s] 
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>✅ FiftyOne dataset &#39;fish-detection&#39; loaded with 196 samples.
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>✅ FiftyOne dataset 'fish-detection' loaded with 196 samples.
 </pre></div>
 </div>
 </div>
@@ -730,19 +730,19 @@ Update Settings with &#39;yolo settings key=value&#39;, i.e. &#39;yolo settings 
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">add_predictions</span><span class="p">(</span><span class="n">dataset</span><span class="p">,</span> <span class="n">model_path</span><span class="p">,</span> <span class="n">image_dir</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Runs YOLOv8 inference on images and adds predictions to FiftyOne.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">model</span> <span class="o">=</span> <span class="n">YOLO</span><span class="p">(</span><span class="n">model_path</span><span class="p">)</span>  <span class="c1"># Load  model</span>
 
     <span class="n">dataset_images</span> <span class="o">=</span> <span class="p">{</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">basename</span><span class="p">(</span><span class="n">sample</span><span class="o">.</span><span class="n">filepath</span><span class="p">):</span> <span class="n">sample</span><span class="o">.</span><span class="n">filepath</span> <span class="k">for</span> <span class="n">sample</span> <span class="ow">in</span> <span class="n">dataset</span><span class="p">}</span>
-    <span class="n">image_paths</span> <span class="o">=</span> <span class="n">glob</span><span class="o">.</span><span class="n">glob</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">image_dir</span><span class="p">,</span> <span class="s2">&quot;*.jpg&quot;</span><span class="p">))</span> <span class="o">+</span> <span class="n">glob</span><span class="o">.</span><span class="n">glob</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">image_dir</span><span class="p">,</span> <span class="s2">&quot;*.png&quot;</span><span class="p">))</span>
+    <span class="n">image_paths</span> <span class="o">=</span> <span class="n">glob</span><span class="o">.</span><span class="n">glob</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">image_dir</span><span class="p">,</span> <span class="s2">"*.jpg"</span><span class="p">))</span> <span class="o">+</span> <span class="n">glob</span><span class="o">.</span><span class="n">glob</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">image_dir</span><span class="p">,</span> <span class="s2">"*.png"</span><span class="p">))</span>
 
     <span class="k">for</span> <span class="n">image_path</span> <span class="ow">in</span> <span class="n">image_paths</span><span class="p">:</span>
         <span class="n">filename</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">basename</span><span class="p">(</span><span class="n">image_path</span><span class="p">)</span>
 
         <span class="k">if</span> <span class="n">filename</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">dataset_images</span><span class="p">:</span>
-            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Skipping </span><span class="si">{</span><span class="n">filename</span><span class="si">}</span><span class="s2">, not found in FiftyOne dataset&quot;</span><span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Skipping </span><span class="si">{</span><span class="n">filename</span><span class="si">}</span><span class="s2">, not found in FiftyOne dataset"</span><span class="p">)</span>
             <span class="k">continue</span>
 
         <span class="n">sample</span> <span class="o">=</span> <span class="n">dataset</span><span class="p">[</span><span class="n">dataset_images</span><span class="p">[</span><span class="n">filename</span><span class="p">]]</span>
@@ -770,12 +770,12 @@ Update Settings with &#39;yolo settings key=value&#39;, i.e. &#39;yolo settings 
                 <span class="p">)</span>
 
         <span class="c1"># Add predictions to FiftyOne dataset</span>
-        <span class="n">sample</span><span class="p">[</span><span class="s2">&quot;yolov8_predictions&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">fo</span><span class="o">.</span><span class="n">Detections</span><span class="p">(</span><span class="n">detections</span><span class="o">=</span><span class="n">detections</span><span class="p">)</span>
+        <span class="n">sample</span><span class="p">[</span><span class="s2">"yolov8_predictions"</span><span class="p">]</span> <span class="o">=</span> <span class="n">fo</span><span class="o">.</span><span class="n">Detections</span><span class="p">(</span><span class="n">detections</span><span class="o">=</span><span class="n">detections</span><span class="p">)</span>
         <span class="n">sample</span><span class="o">.</span><span class="n">save</span><span class="p">()</span>
 
-<span class="n">val_img_dir</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">dataset_extract_path</span><span class="p">,</span> <span class="s2">&quot;images&quot;</span><span class="p">,</span> <span class="s2">&quot;val&quot;</span><span class="p">)</span>
+<span class="n">val_img_dir</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">dataset_extract_path</span><span class="p">,</span> <span class="s2">"images"</span><span class="p">,</span> <span class="s2">"val"</span><span class="p">)</span>
 <span class="n">add_predictions</span><span class="p">(</span><span class="n">dataset</span><span class="p">,</span> <span class="n">model_path</span><span class="p">,</span> <span class="n">val_img_dir</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;✅ Model predictions added to FiftyOne dataset.&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"✅ Model predictions added to FiftyOne dataset."</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -1441,7 +1441,7 @@ body, html {
 ██║     ██║██║        ██║      ██║   ╚██████╔╝██║ ╚████║███████╗
 ╚═╝     ╚═╝╚═╝        ╚═╝      ╚═╝    ╚═════╝ ╚═╝  ╚═══╝╚══════╝ v1.3.0
 
-If you&#39;re finding FiftyOne helpful, here&#39;s how you can get involved:
+If you're finding FiftyOne helpful, here's how you can get involved:
 
 |
 |  ⭐⭐⭐ Give the project a star on GitHub ⭐⭐⭐
@@ -1462,7 +1462,7 @@ Welcome to
 ██║     ██║██║        ██║      ██║   ╚██████╔╝██║ ╚████║███████╗
 ╚═╝     ╚═╝╚═╝        ╚═╝      ╚═╝    ╚═════╝ ╚═╝  ╚═══╝╚══════╝ v1.3.0
 
-If you&#39;re finding FiftyOne helpful, here&#39;s how you can get involved:
+If you're finding FiftyOne helpful, here's how you can get involved:
 
 |
 |  ⭐⭐⭐ Give the project a star on GitHub ⭐⭐⭐

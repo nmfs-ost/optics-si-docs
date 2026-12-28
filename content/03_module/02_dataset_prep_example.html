@@ -36,7 +36,7 @@
     <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-thebe.css?v=4fa983c6" />
-    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=cf79d4ab" />
   
   <!-- So that users can add custom icons -->
@@ -56,7 +56,7 @@
     <script>let toggleOpenOnPrint = 'true';</script>
     <script src="../../_static/togglebutton.js?v=b8b12719"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
-    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
     <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
     <script async="async" src="../../_static/sphinx-thebe.js?v=c100c467"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
@@ -587,15 +587,15 @@
 <span class="kn">import</span><span class="w"> </span><span class="nn">random</span>
 
 <span class="c1"># Define paths</span>
-<span class="n">source_dir</span> <span class="o">=</span> <span class="sa">r</span><span class="s2">&quot;C:\dataset_example&quot;</span>  <span class="c1"># Folder where all images are stored before splitting</span>
-<span class="n">output_dir</span> <span class="o">=</span> <span class="sa">r</span><span class="s2">&quot;C:\dataset_example\split&quot;</span>  <span class="c1"># Folder where images will be organized</span>
+<span class="n">source_dir</span> <span class="o">=</span> <span class="sa">r</span><span class="s2">"C:\dataset_example"</span>  <span class="c1"># Folder where all images are stored before splitting</span>
+<span class="n">output_dir</span> <span class="o">=</span> <span class="sa">r</span><span class="s2">"C:\dataset_example\split"</span>  <span class="c1"># Folder where images will be organized</span>
 
 <span class="c1"># Define categories</span>
-<span class="n">categories</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;CORAL&quot;</span><span class="p">,</span> <span class="s2">&quot;CORAL_BL&quot;</span><span class="p">]</span>  
-<span class="n">split_ratio</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;train&quot;</span><span class="p">:</span> <span class="mf">0.7</span><span class="p">,</span> <span class="s2">&quot;val&quot;</span><span class="p">:</span> <span class="mf">0.15</span><span class="p">,</span> <span class="s2">&quot;test&quot;</span><span class="p">:</span> <span class="mf">0.15</span><span class="p">}</span>
+<span class="n">categories</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"CORAL"</span><span class="p">,</span> <span class="s2">"CORAL_BL"</span><span class="p">]</span>  
+<span class="n">split_ratio</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"train"</span><span class="p">:</span> <span class="mf">0.7</span><span class="p">,</span> <span class="s2">"val"</span><span class="p">:</span> <span class="mf">0.15</span><span class="p">,</span> <span class="s2">"test"</span><span class="p">:</span> <span class="mf">0.15</span><span class="p">}</span>
 
 <span class="c1"># Create folders</span>
-<span class="k">for</span> <span class="n">split</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">&quot;train&quot;</span><span class="p">,</span> <span class="s2">&quot;val&quot;</span><span class="p">,</span> <span class="s2">&quot;test&quot;</span><span class="p">]:</span>
+<span class="k">for</span> <span class="n">split</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"train"</span><span class="p">,</span> <span class="s2">"val"</span><span class="p">,</span> <span class="s2">"test"</span><span class="p">]:</span>
     <span class="k">for</span> <span class="n">category</span> <span class="ow">in</span> <span class="n">categories</span><span class="p">:</span>
         <span class="n">os</span><span class="o">.</span><span class="n">makedirs</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">output_dir</span><span class="p">,</span> <span class="n">split</span><span class="p">,</span> <span class="n">category</span><span class="p">),</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 
@@ -604,16 +604,16 @@
     <span class="n">images</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">listdir</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">source_dir</span><span class="p">,</span> <span class="n">category</span><span class="p">))</span>
     <span class="n">random</span><span class="o">.</span><span class="n">shuffle</span><span class="p">(</span><span class="n">images</span><span class="p">)</span>
     
-    <span class="n">train_count</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">images</span><span class="p">)</span> <span class="o">*</span> <span class="n">split_ratio</span><span class="p">[</span><span class="s2">&quot;train&quot;</span><span class="p">])</span>
-    <span class="n">val_count</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">images</span><span class="p">)</span> <span class="o">*</span> <span class="n">split_ratio</span><span class="p">[</span><span class="s2">&quot;val&quot;</span><span class="p">])</span>
+    <span class="n">train_count</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">images</span><span class="p">)</span> <span class="o">*</span> <span class="n">split_ratio</span><span class="p">[</span><span class="s2">"train"</span><span class="p">])</span>
+    <span class="n">val_count</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">images</span><span class="p">)</span> <span class="o">*</span> <span class="n">split_ratio</span><span class="p">[</span><span class="s2">"val"</span><span class="p">])</span>
     
     <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">img</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">images</span><span class="p">):</span>
         <span class="k">if</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="n">train_count</span><span class="p">:</span>
-            <span class="n">split</span> <span class="o">=</span> <span class="s2">&quot;train&quot;</span>
+            <span class="n">split</span> <span class="o">=</span> <span class="s2">"train"</span>
         <span class="k">elif</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="n">train_count</span> <span class="o">+</span> <span class="n">val_count</span><span class="p">:</span>
-            <span class="n">split</span> <span class="o">=</span> <span class="s2">&quot;val&quot;</span>
+            <span class="n">split</span> <span class="o">=</span> <span class="s2">"val"</span>
         <span class="k">else</span><span class="p">:</span>
-            <span class="n">split</span> <span class="o">=</span> <span class="s2">&quot;test&quot;</span>
+            <span class="n">split</span> <span class="o">=</span> <span class="s2">"test"</span>
 
         <span class="n">src</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">source_dir</span><span class="p">,</span> <span class="n">category</span><span class="p">,</span> <span class="n">img</span><span class="p">)</span>
         <span class="n">dest</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">output_dir</span><span class="p">,</span> <span class="n">split</span><span class="p">,</span> <span class="n">category</span><span class="p">,</span> <span class="n">img</span><span class="p">)</span>
@@ -632,42 +632,42 @@
 <span class="kn">import</span><span class="w"> </span><span class="nn">random</span>
 
 <span class="c1"># Define dataset paths</span>
-<span class="n">source_images</span> <span class="o">=</span> <span class="sa">r</span><span class="s2">&quot;C:\dataset_example\images&quot;</span>  <span class="c1"># Folder containing all images</span>
-<span class="n">source_labels</span> <span class="o">=</span> <span class="sa">r</span><span class="s2">&quot;C:\dataset_example\labels&quot;</span>  <span class="c1"># Folder containing all labels</span>
-<span class="n">output_dir</span> <span class="o">=</span> <span class="sa">r</span><span class="s2">&quot;C:\dataset_example\split&quot;</span>  <span class="c1"># Folder where images and labels will be organized</span>
+<span class="n">source_images</span> <span class="o">=</span> <span class="sa">r</span><span class="s2">"C:\dataset_example\images"</span>  <span class="c1"># Folder containing all images</span>
+<span class="n">source_labels</span> <span class="o">=</span> <span class="sa">r</span><span class="s2">"C:\dataset_example\labels"</span>  <span class="c1"># Folder containing all labels</span>
+<span class="n">output_dir</span> <span class="o">=</span> <span class="sa">r</span><span class="s2">"C:\dataset_example\split"</span>  <span class="c1"># Folder where images and labels will be organized</span>
 
 <span class="c1"># Split ratios</span>
-<span class="n">split_ratio</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;train&quot;</span><span class="p">:</span> <span class="mf">0.7</span><span class="p">,</span> <span class="s2">&quot;val&quot;</span><span class="p">:</span> <span class="mf">0.15</span><span class="p">,</span> <span class="s2">&quot;test&quot;</span><span class="p">:</span> <span class="mf">0.15</span><span class="p">}</span>
+<span class="n">split_ratio</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"train"</span><span class="p">:</span> <span class="mf">0.7</span><span class="p">,</span> <span class="s2">"val"</span><span class="p">:</span> <span class="mf">0.15</span><span class="p">,</span> <span class="s2">"test"</span><span class="p">:</span> <span class="mf">0.15</span><span class="p">}</span>
 
 <span class="c1"># Ensure output folders exist</span>
-<span class="k">for</span> <span class="n">split</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">&quot;train&quot;</span><span class="p">,</span> <span class="s2">&quot;val&quot;</span><span class="p">,</span> <span class="s2">&quot;test&quot;</span><span class="p">]:</span>
-    <span class="n">os</span><span class="o">.</span><span class="n">makedirs</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">output_dir</span><span class="p">,</span> <span class="s2">&quot;images&quot;</span><span class="p">,</span> <span class="n">split</span><span class="p">),</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-    <span class="n">os</span><span class="o">.</span><span class="n">makedirs</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">output_dir</span><span class="p">,</span> <span class="s2">&quot;labels&quot;</span><span class="p">,</span> <span class="n">split</span><span class="p">),</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">split</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"train"</span><span class="p">,</span> <span class="s2">"val"</span><span class="p">,</span> <span class="s2">"test"</span><span class="p">]:</span>
+    <span class="n">os</span><span class="o">.</span><span class="n">makedirs</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">output_dir</span><span class="p">,</span> <span class="s2">"images"</span><span class="p">,</span> <span class="n">split</span><span class="p">),</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">os</span><span class="o">.</span><span class="n">makedirs</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">output_dir</span><span class="p">,</span> <span class="s2">"labels"</span><span class="p">,</span> <span class="n">split</span><span class="p">),</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 
 <span class="c1"># Get all image filenames (without extensions)</span>
-<span class="n">image_filenames</span> <span class="o">=</span> <span class="p">[</span><span class="n">f</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">os</span><span class="o">.</span><span class="n">listdir</span><span class="p">(</span><span class="n">source_images</span><span class="p">)</span> <span class="k">if</span> <span class="n">f</span><span class="o">.</span><span class="n">endswith</span><span class="p">((</span><span class="s1">&#39;.jpg&#39;</span><span class="p">,</span> <span class="s1">&#39;.png&#39;</span><span class="p">,</span> <span class="s1">&#39;.jpeg&#39;</span><span class="p">))]</span>
+<span class="n">image_filenames</span> <span class="o">=</span> <span class="p">[</span><span class="n">f</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">os</span><span class="o">.</span><span class="n">listdir</span><span class="p">(</span><span class="n">source_images</span><span class="p">)</span> <span class="k">if</span> <span class="n">f</span><span class="o">.</span><span class="n">endswith</span><span class="p">((</span><span class="s1">'.jpg'</span><span class="p">,</span> <span class="s1">'.png'</span><span class="p">,</span> <span class="s1">'.jpeg'</span><span class="p">))]</span>
 <span class="n">random</span><span class="o">.</span><span class="n">shuffle</span><span class="p">(</span><span class="n">image_filenames</span><span class="p">)</span>
 
 <span class="c1"># Compute split sizes</span>
 <span class="n">total</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">image_filenames</span><span class="p">)</span>
-<span class="n">train_count</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">total</span> <span class="o">*</span> <span class="n">split_ratio</span><span class="p">[</span><span class="s2">&quot;train&quot;</span><span class="p">])</span>
-<span class="n">val_count</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">total</span> <span class="o">*</span> <span class="n">split_ratio</span><span class="p">[</span><span class="s2">&quot;val&quot;</span><span class="p">])</span>
+<span class="n">train_count</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">total</span> <span class="o">*</span> <span class="n">split_ratio</span><span class="p">[</span><span class="s2">"train"</span><span class="p">])</span>
+<span class="n">val_count</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">total</span> <span class="o">*</span> <span class="n">split_ratio</span><span class="p">[</span><span class="s2">"val"</span><span class="p">])</span>
 
 <span class="c1"># Assign each image to a split</span>
 <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">img_name</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">image_filenames</span><span class="p">):</span>
     <span class="k">if</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="n">train_count</span><span class="p">:</span>
-        <span class="n">split</span> <span class="o">=</span> <span class="s2">&quot;train&quot;</span>
+        <span class="n">split</span> <span class="o">=</span> <span class="s2">"train"</span>
     <span class="k">elif</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="n">train_count</span> <span class="o">+</span> <span class="n">val_count</span><span class="p">:</span>
-        <span class="n">split</span> <span class="o">=</span> <span class="s2">&quot;val&quot;</span>
+        <span class="n">split</span> <span class="o">=</span> <span class="s2">"val"</span>
     <span class="k">else</span><span class="p">:</span>
-        <span class="n">split</span> <span class="o">=</span> <span class="s2">&quot;test&quot;</span>
+        <span class="n">split</span> <span class="o">=</span> <span class="s2">"test"</span>
 
     <span class="c1"># Define source and destination paths</span>
     <span class="n">img_src</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">source_images</span><span class="p">,</span> <span class="n">img_name</span><span class="p">)</span>
-    <span class="n">lbl_src</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">source_labels</span><span class="p">,</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">splitext</span><span class="p">(</span><span class="n">img_name</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="s2">&quot;.txt&quot;</span><span class="p">)</span>
+    <span class="n">lbl_src</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">source_labels</span><span class="p">,</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">splitext</span><span class="p">(</span><span class="n">img_name</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="s2">".txt"</span><span class="p">)</span>
 
-    <span class="n">img_dest</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">output_dir</span><span class="p">,</span> <span class="s2">&quot;images&quot;</span><span class="p">,</span> <span class="n">split</span><span class="p">,</span> <span class="n">img_name</span><span class="p">)</span>
-    <span class="n">lbl_dest</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">output_dir</span><span class="p">,</span> <span class="s2">&quot;labels&quot;</span><span class="p">,</span> <span class="n">split</span><span class="p">,</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">splitext</span><span class="p">(</span><span class="n">img_name</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="s2">&quot;.txt&quot;</span><span class="p">)</span>
+    <span class="n">img_dest</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">output_dir</span><span class="p">,</span> <span class="s2">"images"</span><span class="p">,</span> <span class="n">split</span><span class="p">,</span> <span class="n">img_name</span><span class="p">)</span>
+    <span class="n">lbl_dest</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">output_dir</span><span class="p">,</span> <span class="s2">"labels"</span><span class="p">,</span> <span class="n">split</span><span class="p">,</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">splitext</span><span class="p">(</span><span class="n">img_name</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="s2">".txt"</span><span class="p">)</span>
 
     <span class="c1"># Copy image</span>
     <span class="n">shutil</span><span class="o">.</span><span class="n">copy</span><span class="p">(</span><span class="n">img_src</span><span class="p">,</span> <span class="n">img_dest</span><span class="p">)</span>
@@ -676,7 +676,7 @@
     <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">lbl_src</span><span class="p">):</span>
         <span class="n">shutil</span><span class="o">.</span><span class="n">copy</span><span class="p">(</span><span class="n">lbl_src</span><span class="p">,</span> <span class="n">lbl_dest</span><span class="p">)</span>
 
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Dataset successfully split into train, val, and test sets.&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Dataset successfully split into train, val, and test sets."</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>

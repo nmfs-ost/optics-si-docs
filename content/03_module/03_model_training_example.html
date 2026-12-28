@@ -36,7 +36,7 @@
     <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-thebe.css?v=4fa983c6" />
-    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=cf79d4ab" />
   
   <!-- So that users can add custom icons -->
@@ -56,7 +56,7 @@
     <script>let toggleOpenOnPrint = 'true';</script>
     <script src="../../_static/togglebutton.js?v=b8b12719"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
-    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
     <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
     <script async="async" src="../../_static/sphinx-thebe.js?v=c100c467"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
@@ -625,11 +625,11 @@
 <div class="cell_input docutils container">
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Setup Paths</span>
 <span class="c1"># Google Cloud Storage URLs</span>
-<span class="n">dataset_url</span> <span class="o">=</span> <span class="s2">&quot;https://storage.googleapis.com/nmfs_odp_pifsc/PIFSC/ESD/ARP/pifsc-ai-data-repository/fish-detection/workshop/fish_dataset.zip&quot;</span>
+<span class="n">dataset_url</span> <span class="o">=</span> <span class="s2">"https://storage.googleapis.com/nmfs_odp_pifsc/PIFSC/ESD/ARP/pifsc-ai-data-repository/fish-detection/workshop/fish_dataset.zip"</span>
 
 <span class="c1"># Local paths for dataset &amp; model</span>
-<span class="n">dataset_zip_path</span> <span class="o">=</span> <span class="s2">&quot;/content/fish_dataset.zip&quot;</span>
-<span class="n">dataset_extract_path</span> <span class="o">=</span> <span class="s2">&quot;/content/fish_dataset/&quot;</span>
+<span class="n">dataset_zip_path</span> <span class="o">=</span> <span class="s2">"/content/fish_dataset.zip"</span>
+<span class="n">dataset_extract_path</span> <span class="o">=</span> <span class="s2">"/content/fish_dataset/"</span>
 </pre></div>
 </div>
 </div>
@@ -643,12 +643,12 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">tqdm</span><span class="w"> </span><span class="kn">import</span> <span class="n">tqdm</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">download_file</span><span class="p">(</span><span class="n">url</span><span class="p">,</span> <span class="n">output_path</span><span class="p">):</span>
     <span class="n">response</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">url</span><span class="p">,</span> <span class="n">stream</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-    <span class="n">total_size</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">response</span><span class="o">.</span><span class="n">headers</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;content-length&quot;</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span>
+    <span class="n">total_size</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">response</span><span class="o">.</span><span class="n">headers</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"content-length"</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span>
 
-    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">output_path</span><span class="p">,</span> <span class="s2">&quot;wb&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">file</span><span class="p">,</span> <span class="n">tqdm</span><span class="p">(</span>
-        <span class="n">desc</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;Downloading </span><span class="si">{</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">basename</span><span class="p">(</span><span class="n">output_path</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span>
+    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">output_path</span><span class="p">,</span> <span class="s2">"wb"</span><span class="p">)</span> <span class="k">as</span> <span class="n">file</span><span class="p">,</span> <span class="n">tqdm</span><span class="p">(</span>
+        <span class="n">desc</span><span class="o">=</span><span class="sa">f</span><span class="s2">"Downloading </span><span class="si">{</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">basename</span><span class="p">(</span><span class="n">output_path</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
         <span class="n">total</span><span class="o">=</span><span class="n">total_size</span><span class="p">,</span>
-        <span class="n">unit</span><span class="o">=</span><span class="s2">&quot;B&quot;</span><span class="p">,</span>
+        <span class="n">unit</span><span class="o">=</span><span class="s2">"B"</span><span class="p">,</span>
         <span class="n">unit_scale</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
         <span class="n">unit_divisor</span><span class="o">=</span><span class="mi">1024</span><span class="p">,</span>
     <span class="p">)</span> <span class="k">as</span> <span class="n">bar</span><span class="p">:</span>
@@ -656,19 +656,19 @@
             <span class="n">file</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
             <span class="n">bar</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">data</span><span class="p">))</span>
 
-<span class="c1"># Download dataset if it doesn&#39;t exist</span>
+<span class="c1"># Download dataset if it doesn't exist</span>
 <span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">dataset_zip_path</span><span class="p">):</span>
     <span class="n">download_file</span><span class="p">(</span><span class="n">dataset_url</span><span class="p">,</span> <span class="n">dataset_zip_path</span><span class="p">)</span>
 <span class="k">else</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;✔ Dataset already downloaded.&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"✔ Dataset already downloaded."</span><span class="p">)</span>
 
 <span class="c1"># Extract dataset</span>
 <span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">dataset_extract_path</span><span class="p">):</span>
-    <span class="k">with</span> <span class="n">zipfile</span><span class="o">.</span><span class="n">ZipFile</span><span class="p">(</span><span class="n">dataset_zip_path</span><span class="p">,</span> <span class="s2">&quot;r&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">zip_ref</span><span class="p">:</span>
+    <span class="k">with</span> <span class="n">zipfile</span><span class="o">.</span><span class="n">ZipFile</span><span class="p">(</span><span class="n">dataset_zip_path</span><span class="p">,</span> <span class="s2">"r"</span><span class="p">)</span> <span class="k">as</span> <span class="n">zip_ref</span><span class="p">:</span>
         <span class="n">zip_ref</span><span class="o">.</span><span class="n">extractall</span><span class="p">(</span><span class="n">dataset_extract_path</span><span class="p">)</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;✔ Extracted dataset to </span><span class="si">{</span><span class="n">dataset_extract_path</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"✔ Extracted dataset to </span><span class="si">{</span><span class="n">dataset_extract_path</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 <span class="k">else</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;✔ Dataset already extracted.&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"✔ Dataset already extracted."</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -692,15 +692,15 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">ultralytics</span><span class="w"> </span><span class="kn">import</span> <span class="n">YOLO</span>
 
 <span class="c1"># Determine the device to use</span>
-<span class="n">device</span> <span class="o">=</span> <span class="s1">&#39;cuda&#39;</span> <span class="k">if</span> <span class="n">torch</span><span class="o">.</span><span class="n">cuda</span><span class="o">.</span><span class="n">is_available</span><span class="p">()</span> <span class="k">else</span> <span class="s1">&#39;cpu&#39;</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Using device: </span><span class="si">{</span><span class="n">device</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="n">device</span> <span class="o">=</span> <span class="s1">'cuda'</span> <span class="k">if</span> <span class="n">torch</span><span class="o">.</span><span class="n">cuda</span><span class="o">.</span><span class="n">is_available</span><span class="p">()</span> <span class="k">else</span> <span class="s1">'cpu'</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Using device: </span><span class="si">{</span><span class="n">device</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
 <span class="c1"># Set paths</span>
-<span class="n">base_path</span> <span class="o">=</span> <span class="s2">&quot;/content/fish_dataset/&quot;</span>
-<span class="n">yaml_file_path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">base_path</span><span class="p">,</span> <span class="s1">&#39;dataset.yaml&#39;</span><span class="p">)</span>
+<span class="n">base_path</span> <span class="o">=</span> <span class="s2">"/content/fish_dataset/"</span>
+<span class="n">yaml_file_path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">base_path</span><span class="p">,</span> <span class="s1">'dataset.yaml'</span><span class="p">)</span>
 
 <span class="c1"># Load the smaller YOLO11 model</span>
-<span class="n">small_model</span> <span class="o">=</span> <span class="n">YOLO</span><span class="p">(</span><span class="s2">&quot;yolo11n.pt&quot;</span><span class="p">)</span>
+<span class="n">small_model</span> <span class="o">=</span> <span class="n">YOLO</span><span class="p">(</span><span class="s2">"yolo11n.pt"</span><span class="p">)</span>
 
 <span class="c1"># Move the model to the correct device</span>
 <span class="n">small_model</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">device</span><span class="p">)</span>
@@ -712,29 +712,29 @@
     <span class="n">imgsz</span><span class="o">=</span><span class="mi">640</span><span class="p">,</span>
     <span class="n">batch</span><span class="o">=</span><span class="mi">16</span><span class="p">,</span>
     <span class="n">device</span><span class="o">=</span><span class="n">device</span><span class="p">,</span>
-    <span class="n">project</span><span class="o">=</span><span class="s1">&#39;training_logs&#39;</span><span class="p">,</span>  <span class="c1">#logging directory</span>
+    <span class="n">project</span><span class="o">=</span><span class="s1">'training_logs'</span><span class="p">,</span>  <span class="c1">#logging directory</span>
 <span class="p">)</span>
 
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Training complete!&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Training complete!"</span><span class="p">)</span>
 
 <span class="c1"># Save the trained model</span>
-<span class="n">trained_model_path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">base_path</span><span class="p">,</span> <span class="s2">&quot;yolo11n_fish_trained_v1.pt&quot;</span><span class="p">)</span>
+<span class="n">trained_model_path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">base_path</span><span class="p">,</span> <span class="s2">"yolo11n_fish_trained_v1.pt"</span><span class="p">)</span>
 <span class="n">small_model</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="n">trained_model_path</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Trained model saved to </span><span class="si">{</span><span class="n">trained_model_path</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Trained model saved to </span><span class="si">{</span><span class="n">trained_model_path</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
 <span class="c1"># Save the model weights separately for further use</span>
-<span class="n">weights_path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">base_path</span><span class="p">,</span> <span class="s2">&quot;yolo11n_fish_weights_v1.pth&quot;</span><span class="p">)</span>
+<span class="n">weights_path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">base_path</span><span class="p">,</span> <span class="s2">"yolo11n_fish_weights_v1.pth"</span><span class="p">)</span>
 <span class="n">torch</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="n">small_model</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">state_dict</span><span class="p">(),</span> <span class="n">weights_path</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Weights saved to </span><span class="si">{</span><span class="n">weights_path</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Weights saved to </span><span class="si">{</span><span class="n">weights_path</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Creating new Ultralytics Settings v0.0.6 file ✅ 
-View Ultralytics Settings with &#39;yolo settings&#39; or at &#39;/root/.config/Ultralytics/settings.json&#39;
-Update Settings with &#39;yolo settings key=value&#39;, i.e. &#39;yolo settings runs_dir=path/to/dir&#39;. For help see https://docs.ultralytics.com/quickstart/#ultralytics-settings.
+View Ultralytics Settings with 'yolo settings' or at '/root/.config/Ultralytics/settings.json'
+Update Settings with 'yolo settings key=value', i.e. 'yolo settings runs_dir=path/to/dir'. For help see https://docs.ultralytics.com/quickstart/#ultralytics-settings.
 Using device: cuda
-Downloading https://github.com/ultralytics/assets/releases/download/v8.3.0/yolo11n.pt to &#39;yolo11n.pt&#39;...
+Downloading https://github.com/ultralytics/assets/releases/download/v8.3.0/yolo11n.pt to 'yolo11n.pt'...
 </pre></div>
 </div>
 <div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>100%|██████████| 5.35M/5.35M [00:00&lt;00:00, 313MB/s]
@@ -742,7 +742,7 @@ Downloading https://github.com/ultralytics/assets/releases/download/v8.3.0/yolo1
 </div>
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Ultralytics 8.3.83 🚀 Python-3.11.11 torch-2.5.1+cu124 CUDA:0 (Tesla T4, 15095MiB)
 <span class=" -Color -Color-Bold -Color-Bold-Blue">engine/trainer: </span>task=detect, mode=train, model=yolo11n.pt, data=/content/fish_dataset/dataset.yaml, epochs=5, time=None, patience=100, batch=16, imgsz=640, save=True, save_period=-1, cache=False, device=cuda, workers=8, project=training_logs, name=train, exist_ok=False, pretrained=True, optimizer=auto, verbose=True, seed=0, deterministic=True, single_cls=False, rect=False, cos_lr=False, close_mosaic=10, resume=False, amp=True, fraction=1.0, profile=False, freeze=None, multi_scale=False, overlap_mask=True, mask_ratio=4, dropout=0.0, val=True, split=val, save_json=False, save_hybrid=False, conf=None, iou=0.7, max_det=300, half=False, dnn=False, plots=True, source=None, vid_stride=1, stream_buffer=False, visualize=False, augment=False, agnostic_nms=False, classes=None, retina_masks=False, embed=None, show=False, save_frames=False, save_txt=False, save_conf=False, save_crop=False, show_labels=True, show_conf=True, show_boxes=True, line_width=None, format=torchscript, keras=False, optimize=False, int8=False, dynamic=False, simplify=True, opset=None, workspace=None, nms=False, lr0=0.01, lrf=0.01, momentum=0.937, weight_decay=0.0005, warmup_epochs=3.0, warmup_momentum=0.8, warmup_bias_lr=0.1, box=7.5, cls=0.5, dfl=1.5, pose=12.0, kobj=1.0, nbs=64, hsv_h=0.015, hsv_s=0.7, hsv_v=0.4, degrees=0.0, translate=0.1, scale=0.5, shear=0.0, perspective=0.0, flipud=0.0, fliplr=0.5, bgr=0.0, mosaic=1.0, mixup=0.0, copy_paste=0.0, copy_paste_mode=flip, auto_augment=randaugment, erasing=0.4, crop_fraction=1.0, cfg=None, tracker=botsort.yaml, save_dir=training_logs/train
-Downloading https://ultralytics.com/assets/Arial.ttf to &#39;/root/.config/Ultralytics/Arial.ttf&#39;...
+Downloading https://ultralytics.com/assets/Arial.ttf to '/root/.config/Ultralytics/Arial.ttf'...
 </pre></div>
 </div>
 <div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>100%|██████████| 755k/755k [00:00&lt;00:00, 121MB/s]
@@ -762,10 +762,10 @@ Downloading https://ultralytics.com/assets/Arial.ttf to &#39;/root/.config/Ultra
   8                  -1  1    346112  ultralytics.nn.modules.block.C3k2            [256, 256, 1, True]           
   9                  -1  1    164608  ultralytics.nn.modules.block.SPPF            [256, 256, 5]                 
  10                  -1  1    249728  ultralytics.nn.modules.block.C2PSA           [256, 256, 1]                 
- 11                  -1  1         0  torch.nn.modules.upsampling.Upsample         [None, 2, &#39;nearest&#39;]          
+ 11                  -1  1         0  torch.nn.modules.upsampling.Upsample         [None, 2, 'nearest']          
  12             [-1, 6]  1         0  ultralytics.nn.modules.conv.Concat           [1]                           
  13                  -1  1    111296  ultralytics.nn.modules.block.C3k2            [384, 128, 1, False]          
- 14                  -1  1         0  torch.nn.modules.upsampling.Upsample         [None, 2, &#39;nearest&#39;]          
+ 14                  -1  1         0  torch.nn.modules.upsampling.Upsample         [None, 2, 'nearest']          
  15             [-1, 4]  1         0  ultralytics.nn.modules.conv.Concat           [1]                           
  16                  -1  1     32096  ultralytics.nn.modules.block.C3k2            [256, 64, 1, False]           
  17                  -1  1     36992  ultralytics.nn.modules.conv.Conv             [64, 64, 3, 2]                
@@ -778,8 +778,8 @@ Downloading https://ultralytics.com/assets/Arial.ttf to &#39;/root/.config/Ultra
 YOLO11n summary: 181 layers, 2,590,035 parameters, 2,590,019 gradients, 6.4 GFLOPs
 
 Transferred 448/499 items from pretrained weights
-<span class=" -Color -Color-Bold -Color-Bold-Blue">TensorBoard: </span>Start with &#39;tensorboard --logdir training_logs/train&#39;, view at http://localhost:6006/
-Freezing layer &#39;model.23.dfl.conv.weight&#39;
+<span class=" -Color -Color-Bold -Color-Bold-Blue">TensorBoard: </span>Start with 'tensorboard --logdir training_logs/train', view at http://localhost:6006/
+Freezing layer 'model.23.dfl.conv.weight'
 <span class=" -Color -Color-Bold -Color-Bold-Blue">AMP: </span>running Automatic Mixed Precision (AMP) checks...
 <span class=" -Color -Color-Bold -Color-Bold-Blue">AMP: </span>checks passed ✅
 </pre></div>
@@ -794,10 +794,10 @@ Freezing layer &#39;model.23.dfl.conv.weight&#39;
 <div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span><span class=" -Color -Color-Bold -Color-Bold-Blue">albumentations: </span>Blur(p=0.01, blur_limit=(3, 7)), MedianBlur(p=0.01, blur_limit=(3, 7)), ToGray(p=0.01, num_output_channels=3, method=&#39;weighted_average&#39;), CLAHE(p=0.01, clip_limit=(1.0, 4.0), tile_grid_size=(8, 8))
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span><span class=" -Color -Color-Bold -Color-Bold-Blue">albumentations: </span>Blur(p=0.01, blur_limit=(3, 7)), MedianBlur(p=0.01, blur_limit=(3, 7)), ToGray(p=0.01, num_output_channels=3, method='weighted_average'), CLAHE(p=0.01, clip_limit=(1.0, 4.0), tile_grid_size=(8, 8))
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>/usr/local/lib/python3.11/dist-packages/albumentations/__init__.py:28: UserWarning: A new version of Albumentations is available: &#39;2.0.5&#39; (you have &#39;2.0.4&#39;). Upgrade using: pip install -U albumentations. To disable automatic update checks, set the environment variable NO_ALBUMENTATIONS_UPDATE to 1.
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>/usr/local/lib/python3.11/dist-packages/albumentations/__init__.py:28: UserWarning: A new version of Albumentations is available: '2.0.5' (you have '2.0.4'). Upgrade using: pip install -U albumentations. To disable automatic update checks, set the environment variable NO_ALBUMENTATIONS_UPDATE to 1.
   check_for_updates()
 <span class=" -Color -Color-Bold -Color-Bold-Blue">val: </span>Scanning /content/fish_dataset/labels/val... 196 images, 19 backgrounds, 0 corrupt: 100%|██████████| 196/196 [00:00&lt;00:00, 1378.59it/s]
 </pre></div>
@@ -809,7 +809,7 @@ Freezing layer &#39;model.23.dfl.conv.weight&#39;
 </pre></div>
 </div>
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Plotting labels to training_logs/train/labels.jpg... 
-<span class=" -Color -Color-Bold -Color-Bold-Blue">optimizer:</span> &#39;optimizer=auto&#39; found, ignoring &#39;lr0=0.01&#39; and &#39;momentum=0.937&#39; and determining best &#39;optimizer&#39;, &#39;lr0&#39; and &#39;momentum&#39; automatically... 
+<span class=" -Color -Color-Bold -Color-Bold-Blue">optimizer:</span> 'optimizer=auto' found, ignoring 'lr0=0.01' and 'momentum=0.937' and determining best 'optimizer', 'lr0' and 'momentum' automatically... 
 <span class=" -Color -Color-Bold -Color-Bold-Blue">optimizer:</span> AdamW(lr=0.002, momentum=0.9) with parameter groups 81 weight(decay=0.0), 88 weight(decay=0.0005), 87 bias(decay=0.0)
 <span class=" -Color -Color-Bold -Color-Bold-Blue">TensorBoard: </span>model graph visualization added ✅
 Image sizes 640 train, 640 val
@@ -915,16 +915,16 @@ Weights saved to /content/fish_dataset/yolo11n_fish_weights_v1.pth
 <span class="kn">from</span><span class="w"> </span><span class="nn">PIL</span><span class="w"> </span><span class="kn">import</span> <span class="n">Image</span>  <span class="c1"># Use PIL for better handling of images</span>
 
 <span class="c1"># Path to training images</span>
-<span class="n">image_folder</span> <span class="o">=</span> <span class="s2">&quot;/content/training_logs/train&quot;</span>
+<span class="n">image_folder</span> <span class="o">=</span> <span class="s2">"/content/training_logs/train"</span>
 
 <span class="c1"># Get all image file paths (adjust extensions if needed)</span>
-<span class="n">image_paths</span> <span class="o">=</span> <span class="n">glob</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">image_folder</span><span class="p">,</span> <span class="s2">&quot;*.*&quot;</span><span class="p">))</span>  <span class="c1"># Matches all image types</span>
+<span class="n">image_paths</span> <span class="o">=</span> <span class="n">glob</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">image_folder</span><span class="p">,</span> <span class="s2">"*.*"</span><span class="p">))</span>  <span class="c1"># Matches all image types</span>
 
 <span class="c1"># Check if images exist</span>
 <span class="k">if</span> <span class="ow">not</span> <span class="n">image_paths</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;❌ No images found! Check the folder path and try again.&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"❌ No images found! Check the folder path and try again."</span><span class="p">)</span>
 <span class="k">else</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;✅ Found </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">image_paths</span><span class="p">)</span><span class="si">}</span><span class="s2"> images.&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"✅ Found </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">image_paths</span><span class="p">)</span><span class="si">}</span><span class="s2"> images."</span><span class="p">)</span>
 
 <span class="c1"># Limit number of images displayed (max 16 for readability)</span>
 <span class="n">num_images</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="mi">16</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">image_paths</span><span class="p">))</span>
@@ -940,9 +940,9 @@ Weights saved to /content/fish_dataset/yolo11n_fish_weights_v1.pth
         <span class="n">img</span> <span class="o">=</span> <span class="n">Image</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="n">img_path</span><span class="p">)</span>  <span class="c1"># Open image with PIL</span>
         <span class="n">ax</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span><span class="n">img</span><span class="p">)</span>
         <span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">basename</span><span class="p">(</span><span class="n">img_path</span><span class="p">))</span>
-        <span class="n">ax</span><span class="o">.</span><span class="n">axis</span><span class="p">(</span><span class="s2">&quot;off&quot;</span><span class="p">)</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">axis</span><span class="p">(</span><span class="s2">"off"</span><span class="p">)</span>
     <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;⚠️ Skipping: </span><span class="si">{</span><span class="n">img_path</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">)&quot;</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"⚠️ Skipping: </span><span class="si">{</span><span class="n">img_path</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">)"</span><span class="p">)</span>
 
 <span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
@@ -951,9 +951,9 @@ Weights saved to /content/fish_dataset/yolo11n_fish_weights_v1.pth
 </div>
 <div class="cell_output docutils container">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>✅ Found 21 images.
-⚠️ Skipping: /content/training_logs/train/results.csv (cannot identify image file &#39;/content/training_logs/train/results.csv&#39;)
-⚠️ Skipping: /content/training_logs/train/events.out.tfevents.1741117959.cc3d29d77482.1852.0 (cannot identify image file &#39;/content/training_logs/train/events.out.tfevents.1741117959.cc3d29d77482.1852.0&#39;)
-⚠️ Skipping: /content/training_logs/train/args.yaml (cannot identify image file &#39;/content/training_logs/train/args.yaml&#39;)
+⚠️ Skipping: /content/training_logs/train/results.csv (cannot identify image file '/content/training_logs/train/results.csv')
+⚠️ Skipping: /content/training_logs/train/events.out.tfevents.1741117959.cc3d29d77482.1852.0 (cannot identify image file '/content/training_logs/train/events.out.tfevents.1741117959.cc3d29d77482.1852.0')
+⚠️ Skipping: /content/training_logs/train/args.yaml (cannot identify image file '/content/training_logs/train/args.yaml')
 </pre></div>
 </div>
 <img alt="../../_images/5c88006f74026e8cb4a49da38bd17d79eef2957ac50c5d9fc40fcb3fb8716168.png" src="../../_images/5c88006f74026e8cb4a49da38bd17d79eef2957ac50c5d9fc40fcb3fb8716168.png" />
@@ -1019,18 +1019,18 @@ Weights saved to /content/fish_dataset/yolo11n_fish_weights_v1.pth
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">shutil</span>
 
 <span class="c1"># Zip the training logs directory</span>
-<span class="n">shutil</span><span class="o">.</span><span class="n">make_archive</span><span class="p">(</span><span class="s2">&quot;/content/training_logs&quot;</span><span class="p">,</span> <span class="s1">&#39;zip&#39;</span><span class="p">,</span> <span class="s2">&quot;/content/training_logs&quot;</span><span class="p">)</span>
+<span class="n">shutil</span><span class="o">.</span><span class="n">make_archive</span><span class="p">(</span><span class="s2">"/content/training_logs"</span><span class="p">,</span> <span class="s1">'zip'</span><span class="p">,</span> <span class="s2">"/content/training_logs"</span><span class="p">)</span>
 
 <span class="c1"># Zip the trained model</span>
-<span class="n">shutil</span><span class="o">.</span><span class="n">make_archive</span><span class="p">(</span><span class="s2">&quot;/content/trained_model&quot;</span><span class="p">,</span> <span class="s1">&#39;zip&#39;</span><span class="p">,</span> <span class="s2">&quot;/content/fish_dataset/&quot;</span><span class="p">)</span>
+<span class="n">shutil</span><span class="o">.</span><span class="n">make_archive</span><span class="p">(</span><span class="s2">"/content/trained_model"</span><span class="p">,</span> <span class="s1">'zip'</span><span class="p">,</span> <span class="s2">"/content/fish_dataset/"</span><span class="p">)</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">google.colab</span><span class="w"> </span><span class="kn">import</span> <span class="n">files</span>
 
 <span class="c1"># Download the zipped logs</span>
-<span class="n">files</span><span class="o">.</span><span class="n">download</span><span class="p">(</span><span class="s2">&quot;/content/training_logs.zip&quot;</span><span class="p">)</span>
+<span class="n">files</span><span class="o">.</span><span class="n">download</span><span class="p">(</span><span class="s2">"/content/training_logs.zip"</span><span class="p">)</span>
 
 <span class="c1"># Download the zipped model</span>
-<span class="n">files</span><span class="o">.</span><span class="n">download</span><span class="p">(</span><span class="s2">&quot;/content/trained_model.zip&quot;</span><span class="p">)</span>
+<span class="n">files</span><span class="o">.</span><span class="n">download</span><span class="p">(</span><span class="s2">"/content/trained_model.zip"</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -1145,7 +1145,7 @@ ultralytics.utils.metrics.DetMetrics object with attributes:
 ap_class_index: array([0])
 box: ultralytics.utils.metrics.Metric object
 confusion_matrix: &lt;ultralytics.utils.metrics.ConfusionMatrix object at 0x7dd6474960d0&gt;
-curves: [&#39;Precision-Recall(B)&#39;, &#39;F1-Confidence(B)&#39;, &#39;Precision-Confidence(B)&#39;, &#39;Recall-Confidence(B)&#39;]
+curves: ['Precision-Recall(B)', 'F1-Confidence(B)', 'Precision-Confidence(B)', 'Recall-Confidence(B)']
 curves_results: [[array([          0,    0.001001,    0.002002,    0.003003,    0.004004,    0.005005,    0.006006,    0.007007,    0.008008,    0.009009,     0.01001,    0.011011,    0.012012,    0.013013,    0.014014,    0.015015,    0.016016,    0.017017,    0.018018,    0.019019,     0.02002,    0.021021,    0.022022,    0.023023,
           0.024024,    0.025025,    0.026026,    0.027027,    0.028028,    0.029029,     0.03003,    0.031031,    0.032032,    0.033033,    0.034034,    0.035035,    0.036036,    0.037037,    0.038038,    0.039039,     0.04004,    0.041041,    0.042042,    0.043043,    0.044044,    0.045045,    0.046046,    0.047047,
           0.048048,    0.049049,     0.05005,    0.051051,    0.052052,    0.053053,    0.054054,    0.055055,    0.056056,    0.057057,    0.058058,    0.059059,     0.06006,    0.061061,    0.062062,    0.063063,    0.064064,    0.065065,    0.066066,    0.067067,    0.068068,    0.069069,     0.07007,    0.071071,
@@ -1230,7 +1230,7 @@ curves_results: [[array([          0,    0.001001,    0.002002,    0.003003,    
             0.70167,     0.69752,     0.69752,     0.68558,     0.68558,     0.68277,     0.68277,     0.66614,     0.66614,     0.66614,     0.63111,     0.63111,     0.59888,     0.59888,     0.59444,     0.59444,     0.59336,     0.59336,     0.58824,     0.58824,     0.58165,     0.58165,     0.58165,
             0.57371,     0.57371,     0.55727,     0.55727,     0.55146,     0.55146,      0.5344,      0.5344,     0.52977,     0.52977,     0.52977,     0.48991,     0.48991,     0.45816,     0.45816,     0.42997,     0.42997,     0.37801,     0.37801,     0.36873,     0.36873,     0.36873,     0.33844,
             0.33844,      0.3153,      0.3153,     0.28831,     0.28831,     0.24902,     0.24902,     0.14163,     0.14163,     0.14123,     0.14123,     0.14123,     0.11633,     0.11633,     0.10528,     0.10528,    0.067084,    0.067084,    0.041138,    0.041138,     0.02542,     0.02542,     0.02542,
-           0.024649,    0.024649,     0.01698,     0.01698,   0.0092133,   0.0092133,   0.0070797,   0.0053098,   0.0035398,   0.0017699,           0]]), &#39;Recall&#39;, &#39;Precision&#39;], [array([          0,    0.001001,    0.002002,    0.003003,    0.004004,    0.005005,    0.006006,    0.007007,    0.008008,    0.009009,     0.01001,    0.011011,    0.012012,    0.013013,    0.014014,    0.015015,    0.016016,    0.017017,    0.018018,    0.019019,     0.02002,    0.021021,    0.022022,    0.023023,
+           0.024649,    0.024649,     0.01698,     0.01698,   0.0092133,   0.0092133,   0.0070797,   0.0053098,   0.0035398,   0.0017699,           0]]), 'Recall', 'Precision'], [array([          0,    0.001001,    0.002002,    0.003003,    0.004004,    0.005005,    0.006006,    0.007007,    0.008008,    0.009009,     0.01001,    0.011011,    0.012012,    0.013013,    0.014014,    0.015015,    0.016016,    0.017017,    0.018018,    0.019019,     0.02002,    0.021021,    0.022022,    0.023023,
           0.024024,    0.025025,    0.026026,    0.027027,    0.028028,    0.029029,     0.03003,    0.031031,    0.032032,    0.033033,    0.034034,    0.035035,    0.036036,    0.037037,    0.038038,    0.039039,     0.04004,    0.041041,    0.042042,    0.043043,    0.044044,    0.045045,    0.046046,    0.047047,
           0.048048,    0.049049,     0.05005,    0.051051,    0.052052,    0.053053,    0.054054,    0.055055,    0.056056,    0.057057,    0.058058,    0.059059,     0.06006,    0.061061,    0.062062,    0.063063,    0.064064,    0.065065,    0.066066,    0.067067,    0.068068,    0.069069,     0.07007,    0.071071,
           0.072072,    0.073073,    0.074074,    0.075075,    0.076076,    0.077077,    0.078078,    0.079079,     0.08008,    0.081081,    0.082082,    0.083083,    0.084084,    0.085085,    0.086086,    0.087087,    0.088088,    0.089089,     0.09009,    0.091091,    0.092092,    0.093093,    0.094094,    0.095095,
@@ -1314,7 +1314,7 @@ curves_results: [[array([          0,    0.001001,    0.002002,    0.003003,    
             0.16289,     0.16134,     0.15955,     0.15768,     0.14006,     0.12928,     0.11929,     0.11476,     0.11234,     0.10339,    0.099627,    0.097329,    0.094506,    0.087775,    0.086626,    0.085474,    0.084322,    0.081972,    0.075662,    0.073084,    0.066207,     0.06194,    0.059482,
            0.056092,    0.050715,    0.047541,    0.039899,    0.037918,    0.037081,    0.036243,    0.035404,    0.034565,    0.032412,    0.030095,    0.029216,    0.028336,    0.027455,    0.026574,    0.025597,    0.024348,    0.023097,    0.021844,    0.020925,    0.020068,     0.01921,    0.018352,
            0.017493,     0.01356,    0.011892,    0.010592,   0.0092897,    0.007189,    0.004453,           0,           0,           0,           0,           0,           0,           0,           0,           0,           0,           0,           0,           0,           0,           0,           0,
-                  0,           0,           0,           0,           0,           0,           0,           0,           0,           0,           0]]), &#39;Confidence&#39;, &#39;F1&#39;], [array([          0,    0.001001,    0.002002,    0.003003,    0.004004,    0.005005,    0.006006,    0.007007,    0.008008,    0.009009,     0.01001,    0.011011,    0.012012,    0.013013,    0.014014,    0.015015,    0.016016,    0.017017,    0.018018,    0.019019,     0.02002,    0.021021,    0.022022,    0.023023,
+                  0,           0,           0,           0,           0,           0,           0,           0,           0,           0,           0]]), 'Confidence', 'F1'], [array([          0,    0.001001,    0.002002,    0.003003,    0.004004,    0.005005,    0.006006,    0.007007,    0.008008,    0.009009,     0.01001,    0.011011,    0.012012,    0.013013,    0.014014,    0.015015,    0.016016,    0.017017,    0.018018,    0.019019,     0.02002,    0.021021,    0.022022,    0.023023,
           0.024024,    0.025025,    0.026026,    0.027027,    0.028028,    0.029029,     0.03003,    0.031031,    0.032032,    0.033033,    0.034034,    0.035035,    0.036036,    0.037037,    0.038038,    0.039039,     0.04004,    0.041041,    0.042042,    0.043043,    0.044044,    0.045045,    0.046046,    0.047047,
           0.048048,    0.049049,     0.05005,    0.051051,    0.052052,    0.053053,    0.054054,    0.055055,    0.056056,    0.057057,    0.058058,    0.059059,     0.06006,    0.061061,    0.062062,    0.063063,    0.064064,    0.065065,    0.066066,    0.067067,    0.068068,    0.069069,     0.07007,    0.071071,
           0.072072,    0.073073,    0.074074,    0.075075,    0.076076,    0.077077,    0.078078,    0.079079,     0.08008,    0.081081,    0.082082,    0.083083,    0.084084,    0.085085,    0.086086,    0.087087,    0.088088,    0.089089,     0.09009,    0.091091,    0.092092,    0.093093,    0.094094,    0.095095,
@@ -1398,7 +1398,7 @@ curves_results: [[array([          0,    0.001001,    0.002002,    0.003003,    
                   1,           1,           1,           1,           1,           1,           1,           1,           1,           1,           1,           1,           1,           1,           1,           1,           1,           1,           1,           1,           1,           1,           1,
                   1,           1,           1,           1,           1,           1,           1,           1,           1,           1,           1,           1,           1,           1,           1,           1,           1,           1,           1,           1,           1,           1,           1,
                   1,           1,           1,           1,           1,           1,           1,           1,           1,           1,           1,           1,           1,           1,           1,           1,           1,           1,           1,           1,           1,           1,           1,
-                  1,           1,           1,           1,           1,           1,           1,           1,           1,           1,           1]]), &#39;Confidence&#39;, &#39;Precision&#39;], [array([          0,    0.001001,    0.002002,    0.003003,    0.004004,    0.005005,    0.006006,    0.007007,    0.008008,    0.009009,     0.01001,    0.011011,    0.012012,    0.013013,    0.014014,    0.015015,    0.016016,    0.017017,    0.018018,    0.019019,     0.02002,    0.021021,    0.022022,    0.023023,
+                  1,           1,           1,           1,           1,           1,           1,           1,           1,           1,           1]]), 'Confidence', 'Precision'], [array([          0,    0.001001,    0.002002,    0.003003,    0.004004,    0.005005,    0.006006,    0.007007,    0.008008,    0.009009,     0.01001,    0.011011,    0.012012,    0.013013,    0.014014,    0.015015,    0.016016,    0.017017,    0.018018,    0.019019,     0.02002,    0.021021,    0.022022,    0.023023,
           0.024024,    0.025025,    0.026026,    0.027027,    0.028028,    0.029029,     0.03003,    0.031031,    0.032032,    0.033033,    0.034034,    0.035035,    0.036036,    0.037037,    0.038038,    0.039039,     0.04004,    0.041041,    0.042042,    0.043043,    0.044044,    0.045045,    0.046046,    0.047047,
           0.048048,    0.049049,     0.05005,    0.051051,    0.052052,    0.053053,    0.054054,    0.055055,    0.056056,    0.057057,    0.058058,    0.059059,     0.06006,    0.061061,    0.062062,    0.063063,    0.064064,    0.065065,    0.066066,    0.067067,    0.068068,    0.069069,     0.07007,    0.071071,
           0.072072,    0.073073,    0.074074,    0.075075,    0.076076,    0.077077,    0.078078,    0.079079,     0.08008,    0.081081,    0.082082,    0.083083,    0.084084,    0.085085,    0.086086,    0.087087,    0.088088,    0.089089,     0.09009,    0.091091,    0.092092,    0.093093,    0.094094,    0.095095,
@@ -1482,16 +1482,16 @@ curves_results: [[array([          0,    0.001001,    0.002002,    0.003003,    
            0.088669,    0.087746,    0.086689,     0.08559,    0.075306,     0.06911,    0.063427,    0.060872,    0.059511,     0.05451,    0.052425,    0.051154,    0.049597,    0.045902,    0.045274,    0.044645,    0.044017,    0.042738,    0.039318,    0.037928,    0.034237,     0.03196,    0.030653,
            0.028855,    0.026017,    0.024349,    0.020355,    0.019326,    0.018891,    0.018456,    0.018021,    0.017586,    0.016473,    0.015277,    0.014824,    0.014372,    0.013919,    0.013466,    0.012965,    0.012324,    0.011683,    0.011042,    0.010573,    0.010136,   0.0096982,   0.0092609,
           0.0088236,   0.0068263,   0.0059818,   0.0053242,   0.0046665,   0.0036074,   0.0022315,           0,           0,           0,           0,           0,           0,           0,           0,           0,           0,           0,           0,           0,           0,           0,           0,
-                  0,           0,           0,           0,           0,           0,           0,           0,           0,           0,           0]]), &#39;Confidence&#39;, &#39;Recall&#39;]]
+                  0,           0,           0,           0,           0,           0,           0,           0,           0,           0,           0]]), 'Confidence', 'Recall']]
 fitness: 0.6332087823394483
-keys: [&#39;metrics/precision(B)&#39;, &#39;metrics/recall(B)&#39;, &#39;metrics/mAP50(B)&#39;, &#39;metrics/mAP50-95(B)&#39;]
+keys: ['metrics/precision(B)', 'metrics/recall(B)', 'metrics/mAP50(B)', 'metrics/mAP50-95(B)']
 maps: array([    0.60057])
-names: {0: &#39;fish&#39;}
+names: {0: 'fish'}
 plot: True
-results_dict: {&#39;metrics/precision(B)&#39;: 0.891402760887177, &#39;metrics/recall(B)&#39;: 0.8441843121426401, &#39;metrics/mAP50(B)&#39;: 0.9269375406414416, &#39;metrics/mAP50-95(B)&#39;: 0.6005722536392268, &#39;fitness&#39;: 0.6332087823394483}
-save_dir: PosixPath(&#39;training_logs/train2&#39;)
-speed: {&#39;preprocess&#39;: 2.2804524336710092, &#39;inference&#39;: 5.309061591836845, &#39;loss&#39;: 0.0013399744904411502, &#39;postprocess&#39;: 1.9125092857143036}
-task: &#39;detect&#39;
+results_dict: {'metrics/precision(B)': 0.891402760887177, 'metrics/recall(B)': 0.8441843121426401, 'metrics/mAP50(B)': 0.9269375406414416, 'metrics/mAP50-95(B)': 0.6005722536392268, 'fitness': 0.6332087823394483}
+save_dir: PosixPath('training_logs/train2')
+speed: {'preprocess': 2.2804524336710092, 'inference': 5.309061591836845, 'loss': 0.0013399744904411502, 'postprocess': 1.9125092857143036}
+task: 'detect'
 </pre></div>
 </div>
 </div>
@@ -1504,33 +1504,33 @@ task: &#39;detect&#39;
 
 <span class="c1"># Export the trained model to ONNX format</span>
 <span class="k">try</span><span class="p">:</span>
-    <span class="n">small_model</span><span class="o">.</span><span class="n">export</span><span class="p">(</span><span class="nb">format</span><span class="o">=</span><span class="s2">&quot;onnx&quot;</span><span class="p">)</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;ONNX model exported successfully!&quot;</span><span class="p">)</span>
+    <span class="n">small_model</span><span class="o">.</span><span class="n">export</span><span class="p">(</span><span class="nb">format</span><span class="o">=</span><span class="s2">"onnx"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"ONNX model exported successfully!"</span><span class="p">)</span>
 <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;ONNX export failed: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"ONNX export failed: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
 <span class="c1"># Export to TensorFlow Lite</span>
 <span class="k">try</span><span class="p">:</span>
-    <span class="n">small_model</span><span class="o">.</span><span class="n">export</span><span class="p">(</span><span class="nb">format</span><span class="o">=</span><span class="s2">&quot;tflite&quot;</span><span class="p">)</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;TFLite model exported successfully!&quot;</span><span class="p">)</span>
+    <span class="n">small_model</span><span class="o">.</span><span class="n">export</span><span class="p">(</span><span class="nb">format</span><span class="o">=</span><span class="s2">"tflite"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"TFLite model exported successfully!"</span><span class="p">)</span>
 <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;TFLite export failed: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"TFLite export failed: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
 <span class="c1"># Export to TensorFlow Edge TPU</span>
 <span class="k">try</span><span class="p">:</span>
-    <span class="n">small_model</span><span class="o">.</span><span class="n">export</span><span class="p">(</span><span class="nb">format</span><span class="o">=</span><span class="s2">&quot;edgetpu&quot;</span><span class="p">)</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Edge TPU model exported successfully!&quot;</span><span class="p">)</span>
+    <span class="n">small_model</span><span class="o">.</span><span class="n">export</span><span class="p">(</span><span class="nb">format</span><span class="o">=</span><span class="s2">"edgetpu"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Edge TPU model exported successfully!"</span><span class="p">)</span>
 <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Edge TPU export failed: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Edge TPU export failed: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
 <span class="c1"># Export to NCNN format</span>
 <span class="k">try</span><span class="p">:</span>
-    <span class="n">small_model</span><span class="o">.</span><span class="n">export</span><span class="p">(</span><span class="nb">format</span><span class="o">=</span><span class="s2">&quot;ncnn&quot;</span><span class="p">)</span>  <span class="c1"># Creates .param and .bin files</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;NCNN files exported successfully!&quot;</span><span class="p">)</span>
+    <span class="n">small_model</span><span class="o">.</span><span class="n">export</span><span class="p">(</span><span class="nb">format</span><span class="o">=</span><span class="s2">"ncnn"</span><span class="p">)</span>  <span class="c1"># Creates .param and .bin files</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"NCNN files exported successfully!"</span><span class="p">)</span>
 <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;NCNN export failed: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"NCNN export failed: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Model exports completed where possible.&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Model exports completed where possible."</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -1548,15 +1548,15 @@ task: &#39;detect&#39;
 <span class="kn">from</span><span class="w"> </span><span class="nn">ultralytics</span><span class="w"> </span><span class="kn">import</span> <span class="n">YOLO</span>
 
 <span class="c1"># Determine the device to use</span>
-<span class="n">device</span> <span class="o">=</span> <span class="s1">&#39;cuda&#39;</span> <span class="k">if</span> <span class="n">torch</span><span class="o">.</span><span class="n">cuda</span><span class="o">.</span><span class="n">is_available</span><span class="p">()</span> <span class="k">else</span> <span class="s1">&#39;cpu&#39;</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Using device: </span><span class="si">{</span><span class="n">device</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="n">device</span> <span class="o">=</span> <span class="s1">'cuda'</span> <span class="k">if</span> <span class="n">torch</span><span class="o">.</span><span class="n">cuda</span><span class="o">.</span><span class="n">is_available</span><span class="p">()</span> <span class="k">else</span> <span class="s1">'cpu'</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Using device: </span><span class="si">{</span><span class="n">device</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
 <span class="c1"># Set paths</span>
-<span class="n">base_path</span> <span class="o">=</span> <span class="s2">&quot;/content/fish_dataset/&quot;</span>
-<span class="n">yaml_file_path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">base_path</span><span class="p">,</span> <span class="s1">&#39;dataset.yaml&#39;</span><span class="p">)</span>
+<span class="n">base_path</span> <span class="o">=</span> <span class="s2">"/content/fish_dataset/"</span>
+<span class="n">yaml_file_path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">base_path</span><span class="p">,</span> <span class="s1">'dataset.yaml'</span><span class="p">)</span>
 
 <span class="c1"># Load the smaller YOLO11 model</span>
-<span class="n">small_model</span> <span class="o">=</span> <span class="n">YOLO</span><span class="p">(</span><span class="s2">&quot;yolo11n.pt&quot;</span><span class="p">)</span>
+<span class="n">small_model</span> <span class="o">=</span> <span class="n">YOLO</span><span class="p">(</span><span class="s2">"yolo11n.pt"</span><span class="p">)</span>
 
 <span class="c1"># Move the model to the correct device</span>
 <span class="n">small_model</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">device</span><span class="p">)</span>
@@ -1569,7 +1569,7 @@ task: &#39;detect&#39;
     <span class="n">batch</span><span class="o">=</span><span class="mi">32</span><span class="p">,</span>  <span class="c1"># Adjust batch size based on GPU capacity</span>
     <span class="n">lr0</span><span class="o">=</span><span class="mf">0.001</span><span class="p">,</span>  <span class="c1"># Initial learning rate</span>
     <span class="n">lrf</span><span class="o">=</span><span class="mf">0.0001</span><span class="p">,</span>  <span class="c1"># Final learning rate (used for Cosine Annealing)</span>
-    <span class="n">optimizer</span><span class="o">=</span><span class="s1">&#39;AdamW&#39;</span><span class="p">,</span>  <span class="c1"># Use AdamW optimizer for better performance</span>
+    <span class="n">optimizer</span><span class="o">=</span><span class="s1">'AdamW'</span><span class="p">,</span>  <span class="c1"># Use AdamW optimizer for better performance</span>
     <span class="n">device</span><span class="o">=</span><span class="n">device</span><span class="p">,</span>
     <span class="n">save_period</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span>  <span class="c1"># Save model checkpoint every 10 epochs</span>
     <span class="n">patience</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span>  <span class="c1"># Early stopping if no improvement after 10 epochs</span>
@@ -1577,20 +1577,20 @@ task: &#39;detect&#39;
     <span class="n">mosaic</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>  <span class="c1"># Use mosaic augmentation</span>
     <span class="n">mixup</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>   <span class="c1"># Use MixUp augmentation</span>
     <span class="n">cos_lr</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>  <span class="c1"># Cosine annealing learning rate</span>
-    <span class="n">project</span><span class="o">=</span><span class="s1">&#39;training_logs&#39;</span><span class="p">,</span>  <span class="c1"># TensorBoard logging directory</span>
+    <span class="n">project</span><span class="o">=</span><span class="s1">'training_logs'</span><span class="p">,</span>  <span class="c1"># TensorBoard logging directory</span>
 <span class="p">)</span>
 
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Training complete!&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Training complete!"</span><span class="p">)</span>
 
 <span class="c1"># Save the trained model</span>
-<span class="n">trained_model_path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">base_path</span><span class="p">,</span> <span class="s2">&quot;yolo11n_fish_trained_v1.pt&quot;</span><span class="p">)</span>
+<span class="n">trained_model_path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">base_path</span><span class="p">,</span> <span class="s2">"yolo11n_fish_trained_v1.pt"</span><span class="p">)</span>
 <span class="n">small_model</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="n">trained_model_path</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Trained model saved to </span><span class="si">{</span><span class="n">trained_model_path</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Trained model saved to </span><span class="si">{</span><span class="n">trained_model_path</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
 <span class="c1"># Save the model weights separately for further use</span>
-<span class="n">weights_path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">base_path</span><span class="p">,</span> <span class="s2">&quot;yolo11n_fish_weights_v1.pth&quot;</span><span class="p">)</span>
+<span class="n">weights_path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">base_path</span><span class="p">,</span> <span class="s2">"yolo11n_fish_weights_v1.pth"</span><span class="p">)</span>
 <span class="n">torch</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="n">small_model</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">state_dict</span><span class="p">(),</span> <span class="n">weights_path</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Weights saved to </span><span class="si">{</span><span class="n">weights_path</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Weights saved to </span><span class="si">{</span><span class="n">weights_path</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
